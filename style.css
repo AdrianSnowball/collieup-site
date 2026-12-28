@@ -1,0 +1,80 @@
+@font-face{font-family:"Lilita One";src:url(/fonts/lilita_one.ttf);font-display:swap}
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--ink:#2e1a0a;--cream:#fff3d6;--cream2:#e6d2a6;--wood:#7a4a1e;--lit:#a66c33;--dark:#1e1005;--lip:#4a2a0e;--yellow:#ffd500;--hedge:#06300f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--hedge);color:var(--ink);font:500 18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}
+a{color:#7a3d06;text-underline-offset:3px}
+a:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--cream);padding:10px 16px}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:max(5vw,16px)}
+
+/* white or yellow game lettering with its black outline */
+.game{color:#fff;-webkit-text-stroke:.16em #000;paint-order:stroke fill}
+.game.title{color:var(--yellow)}
+
+header{background:var(--wood);border-bottom:5px solid var(--lip);box-shadow:inset 0 3px var(--lit)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-block:8px}
+header a{font-family:"Lilita One",sans-serif;color:var(--cream);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;gap:clamp(18px,3vw,32px)}
+header nav a:hover,header a[aria-current]{color:var(--yellow)}
+.brand{gap:10px;font-size:23px}
+
+.hero{position:relative}
+.hero img{width:100%;height:min(56.25vw,820px);object-fit:cover;object-position:50% 40%}
+.hero div{position:absolute;inset:7% 0 auto;display:grid;justify-items:center;text-align:center;gap:clamp(8px,1.4vw,20px)}
+.hero h1{font-size:clamp(60px,9vw,138px);line-height:1}
+.hero p{margin:0;font:400 clamp(20px,2.3vw,34px)/1.2 "Lilita One",sans-serif}
+.sign{background:var(--wood);color:#fff;border:3px solid var(--dark);border-radius:18px;box-shadow:inset 0 4px var(--lit),inset 0 -7px var(--lip),0 5px 0 #0003;padding:14px 28px 18px;font:400 clamp(20px,2vw,28px)/1.2 "Lilita One",sans-serif}
+.hero .sign{margin-top:clamp(4px,1vw,16px)}
+
+.play{background:var(--cream);padding-block:clamp(48px,7vw,96px)}
+.play .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}
+.shot{margin:0}.shot img{width:100%;border:10px solid var(--wood);border-radius:22px;outline:3px solid var(--dark)}
+figcaption{font-size:15px;margin-top:12px}
+
+.story{background:url(/img/grass.webp);position:relative;padding-bottom:clamp(48px,7vw,88px)}
+.story img{width:100%;aspect-ratio:1600/750;object-fit:cover;object-position:50% 0} /* stops above the bushes in the corners */
+.story .panel{max-width:760px;margin:-36px auto 0;position:relative}
+.panel{background:var(--cream);border:8px solid var(--wood);outline:3px solid var(--dark);border-radius:26px;box-shadow:inset 0 -8px var(--cream2);padding:clamp(22px,4vw,48px)}
+.panel>:last-child{margin-bottom:0}
+
+.awards{background:linear-gradient(#06300fb8,#06300fb8),url(/img/hedge.webp);color:#fff;padding-block:clamp(48px,7vw,88px);text-align:center}
+.awards p{max-width:640px;margin:16px auto 0}
+.awards ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,3vw,40px)}
+.awards img{width:min(100%,190px);margin-inline:auto}
+
+.price{background:url(/img/grass.webp);padding-block:clamp(48px,7vw,96px)}
+.price h2{text-align:center}
+.price .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.price h3{font-size:30px}.price p{margin:12px 0 0}
+
+main.page{background:url(/img/grass.webp);padding-block:clamp(28px,5vw,64px)}
+main.page .panel{max-width:860px;margin-inline:auto}
+.page h1{font-size:clamp(36px,5vw,54px)}
+.page h2{font-size:27px;margin-top:36px}
+.page h2+p,.page h2+ul{margin-top:8px}
+.key{background:#dcefc0;border-radius:14px;padding:18px 22px}
+.key ul{margin:0;padding-left:22px}
+.date{margin:8px 0 24px;font-size:16px}
+.lost{text-align:center}.lost img{border-radius:14px;margin:24px auto}
+
+footer{background:linear-gradient(#06300fd9,#06300fd9),url(/img/hedge.webp);color:#fff;font-size:16px;padding-block:36px}
+footer a{color:#fff}
+footer nav a{padding-block:9px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
+footer p{margin:10px 0 0}
+
+@media(max-width:760px){
+ .play .wrap,.price .two{grid-template-columns:minmax(0,1fr)}
+ .hero img{height:auto;aspect-ratio:640/900;object-position:50% 100%}
+ .hero div{inset:3% 0 auto}
+ .hero h1{font-size:clamp(56px,18vw,120px)}
+ .hero .sign{position:absolute;top:calc(100vw*900/640*.97 - 64px);margin:0;white-space:nowrap}
+ .story img{aspect-ratio:920/640}
+ .story .panel{margin-top:-28px}
+ .awards ul{grid-template-columns:repeat(2,1fr)}
+}
+main.page a[href^="mailto:"]{overflow-wrap:anywhere}
